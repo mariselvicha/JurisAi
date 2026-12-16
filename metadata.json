@@ -1,0 +1,6 @@
+{
+  "name": "JurisBridge AI",
+  "description": "Cross-Jurisdictional Regulatory Conflict Resolver — Bridging Laws. Resolving Conflicts. Engineering Compliance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
