@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AlertTriangle, CheckCircle2, Scale, ShieldAlert, ShieldCheck, ShieldX } from 'lucide-react';
+import { ConflictStatsPanel } from './ConflictStatsPanel';
 import type {
   AnalysisRun,
   CitationStatus,
@@ -142,6 +143,9 @@ export function ConflictMatrixView({ activeRun, onNavigateToProduct }: ConflictM
           ))}
         </div>
       </div>
+
+      {/* Status Table Statistics & Pictorial Comparison */}
+      <ConflictStatsPanel run={activeRun} />
 
       {/* Formal Conflict Comparison Cards */}
       <div className="space-y-5">

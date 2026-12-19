@@ -93,6 +93,16 @@ export function exportCompliancePdfReport(run: AnalysisRun): void {
 
   // Section 2: Conflict Matrix
   addHeading('2. Cross-Jurisdictional Conflict Matrix');
+  const totalConf = Math.max(run.conflicts.length, 1);
+  const statDirect = run.conflicts.filter((c) => c.classification === 'direct_conflict').length;
+  const statReconcilable = run.conflicts.filter((c) => c.classification === 'reconcilable_difference').length;
+  const statCompatible = run.conflicts.filter((c) => c.classification === 'compatible').length;
+  const statInsufficient = run.conflicts.filter((c) => c.classification === 'insufficient_evidence').length;
+  addParagraph(
+    `Status Summary (${run.conflicts.length} pairs): Direct Conflicts: ${statDirect} (${Math.round((statDirect / totalConf) * 100)}%) | Reconcilable Differences: ${statReconcilable} (${Math.round((statReconcilable / totalConf) * 100)}%) | Compatible: ${statCompatible} (${Math.round((statCompatible / totalConf) * 100)}%) | Insufficient Evidence: ${statInsufficient} (${Math.round((statInsufficient / totalConf) * 100)}%)`,
+    9,
+    true
+  );
   for (const conf of run.conflicts) {
     ensureSpace(80);
     doc.setFont('helvetica', 'bold');

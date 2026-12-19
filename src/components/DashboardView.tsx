@@ -1,4 +1,5 @@
 import { ArrowRight, BookOpen, CheckCircle2, FileWarning, Scale, ShieldAlert } from 'lucide-react';
+import { ConflictStatsPanel } from './ConflictStatsPanel';
 import type { AnalysisRun, LegalClause, LegalDocument, ProductInput } from '../types/jurisbridge';
 
 export type NavSection =
@@ -138,6 +139,8 @@ export function DashboardView({
           </div>
         </div>
       </section>
+
+      {activeRun && <ConflictStatsPanel run={activeRun} compact />}
 
       {/* Quick-Launch Benchmark Scenarios */}
       <section className="space-y-4">
